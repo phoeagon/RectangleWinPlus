@@ -50,6 +50,42 @@ keybindings:
     - modifier:
         - Ctrl
         - Alt
+      key: D
+      bindfeature: moveToLeftThird
+
+    - modifier:
+        - Ctrl
+        - Alt
+      key: F
+      bindfeature: moveToCenterThird
+
+    - modifier:
+        - Ctrl
+        - Alt
+      key: G
+      bindfeature: moveToRightThird
+
+    - modifier:
+        - Ctrl
+        - Alt
+      key: E
+      bindfeature: moveToLeftTwoThirds
+
+    - modifier:
+        - Ctrl
+        - Alt
+      key: R
+      bindfeature: moveToCenterTwoThirds
+
+    - modifier:
+        - Ctrl
+        - Alt
+      key: T
+      bindfeature: moveToRightTwoThirds
+
+    - modifier:
+        - Ctrl
+        - Alt
       key: =
       bindfeature: makeLarger
 

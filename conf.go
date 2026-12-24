@@ -43,6 +43,12 @@ type KeyBinding struct {
 	//   moveToTopRight
 	//   moveToBottomLeft
 	//   moveToBottomRight
+	//   moveToLeftThird
+	//   moveToCenterThird
+	//   moveToRightThird
+	//   moveToLeftTwoThirds
+	//   moveToCenterTwoThirds
+	//   moveToRightTwoThirds
 	//   makeSmaller
 	//   makeLarger
 	//   makeFullHeight

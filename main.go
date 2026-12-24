@@ -66,27 +66,42 @@ var featureDefinitions map[string]FeatureDefinition
 
 // Static map of feature display names for settings UI
 var featureDisplayNames = map[string]string{
-	"moveToTop":         "Top half",
-	"pushToTop":         "Push to Top",
-	"moveToBottom":      "Bottom half",
-	"pushToBottom":      "Push to Bottom",
-	"moveToLeft":        "Left half",
-	"pushToLeft":        "Push to Left",
-	"moveToRight":       "Right half",
-	"pushToRight":       "Push to Right",
-	"moveToTopLeft":     "Top-Left corner",
-	"moveToTopRight":    "Top-Right corner",
-	"moveToBottomLeft":  "Bottom-Left corner",
-	"moveToBottomRight": "Bottom-Right corner",
-	"maximize":          "Maximize",
-	"almostMaximize":    "Almost Maximize",
-	"makeFullHeight":    "Maximize Height",
-	"makeLarger":        "Larger",
-	"makeSmaller":       "Smaller",
-	"moveToCenter":      "Center",
-	"nextDisplay":       "Next Display",
-	"prevDisplay":       "Previous Display",
-	"toggleAlwaysOnTop": "Toggle Always On Top",
+	"moveToTop":             "Top half",
+	"pushToTop":             "Push to Top",
+	"moveToBottom":          "Bottom half",
+	"pushToBottom":          "Push to Bottom",
+	"moveToLeft":            "Left half",
+	"pushToLeft":            "Push to Left",
+	"moveToRight":           "Right half",
+	"pushToRight":           "Push to Right",
+	"moveToTopLeft":         "Top-Left corner",
+	"moveToTopRight":        "Top-Right corner",
+	"moveToBottomLeft":      "Bottom-Left corner",
+	"moveToBottomRight":     "Bottom-Right corner",
+	"moveToLeftThird":       "Left third",
+	"moveToCenterThird":     "Center third",
+	"moveToRightThird":      "Right third",
+	"moveToLeftTwoThirds":   "Left two-thirds",
+	"moveToCenterTwoThirds": "Center two-thirds",
+	"moveToRightTwoThirds":  "Right two-thirds",
+	"maximize":              "Maximize",
+	"almostMaximize":        "Almost Maximize",
+	"makeFullHeight":        "Maximize Height",
+	"makeLarger":            "Larger",
+	"makeSmaller":           "Smaller",
+	"moveToCenter":          "Center",
+	"nextDisplay":           "Next Display",
+	"prevDisplay":           "Previous Display",
+	"toggleAlwaysOnTop":     "Toggle Always On Top",
+}
+
+var thirdLayoutFuncs = map[string]resizeFunc{
+	"moveToLeftThird":       leftOneThirds,
+	"moveToCenterThird":     centerOneThirds,
+	"moveToRightThird":      rightOneThirds,
+	"moveToLeftTwoThirds":   leftTwoThirds,
+	"moveToCenterTwoThirds": centerTwoThirds,
+	"moveToRightTwoThirds":  rightTwoThirds,
 }
 
 func main() {
@@ -105,7 +120,7 @@ func main() {
 	debug = flag.Bool("debug", false, "enable debug mode (show console output)")
 	killAll = flag.Bool("killall", false, "kill all RectangleWinPlus instances and quit")
 	help = flag.Bool("help", false, "show this help message")
-	action = flag.String("action", "", "action to perform (moveToTop, moveToBottom, moveToLeft, moveToRight, moveToTopLeft, moveToTopRight, moveToBottomLeft, moveToBottomRight, maximize, almostMaximize, makeFullHeight, makeLarger, makeSmaller)")
+	action = flag.String("action", "", "action to perform (moveToTop, moveToBottom, moveToLeft, moveToRight, moveToTopLeft, moveToTopRight, moveToBottomLeft, moveToBottomRight, moveToLeftThird, moveToCenterThird, moveToRightThird, moveToLeftTwoThirds, moveToCenterTwoThirds, moveToRightTwoThirds, maximize, almostMaximize, makeFullHeight, makeLarger, makeSmaller)")
 	loadTray = flag.Bool("load_tray", true, "load tray icon")
 	version := flag.Bool("version", false, "show version information")
 	helpfull := flag.Bool("helpfull", false, "show detailed help message")
@@ -221,10 +236,7 @@ func main() {
 	cycleCornerFuncs := func(i int) { cycleFuncs(cornerFuncs, &cornerFuncTurn, i) }
 
 	// Define all available features
-	featureMap := map[string]struct {
-		DisplayName string
-		Callback    func()
-	}{
+	featureMap := map[string]FeatureDefinition{
 		"moveToTop": {"Top half", func() { cycleEdgeFuncs(2) }},
 		"pushToTop": {"Push to Top", func() {
 			if _, err := resize(getTargetWindow(), pushTop); err != nil {
@@ -310,6 +322,17 @@ func main() {
 			fmt.Printf("> toggled always on top: %v\n", hwnd)
 		}},
 	}
+	for name, fn := range thirdLayoutFuncs {
+		f := fn
+		featureMap[name] = FeatureDefinition{
+			DisplayName: featureDisplayNames[name],
+			Callback: func() {
+				if _, err := resize(getTargetWindow(), f); err != nil {
+					fmt.Printf("warn: resize: %v\n", err)
+				}
+			},
+		}
+	}
 	if *action != "" {
 		if feature, ok := featureMap[*action]; ok {
 			feature.Callback()
@@ -355,6 +378,8 @@ func main() {
 		"leftHalf", "rightHalf", "topHalf", "bottomHalf", // These are not directly in map, they are part of cycle
 		"moveToLeft", "moveToRight", "moveToTop", "moveToBottom",
 		"moveToTopLeft", "moveToTopRight", "moveToBottomLeft", "moveToBottomRight",
+		"moveToLeftThird", "moveToCenterThird", "moveToRightThird",
+		"moveToLeftTwoThirds", "moveToCenterTwoThirds", "moveToRightTwoThirds",
 		"moveToCenter", "maximize", "almostMaximize", "makeLarger", "makeSmaller", "makeFullHeight",
 		"nextDisplay", "prevDisplay", "toggleAlwaysOnTop",
 		// pushTo series happen last, because they are less used, as aligned in Rectangle.

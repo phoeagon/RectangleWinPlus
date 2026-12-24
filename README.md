@@ -8,6 +8,7 @@
 
 -   **Window Snapping**: Snap windows to left/right/top/bottom halves, or to any of the four corners.
 -   **Size Cycling**: Repeatedly pressing the snap hotkey cycles the window size between 1/2, 2/3, and 1/3 of the screen.
+-   **Direct Third Layouts**: Snap directly to left, center, or right thirds and two-thirds without cycling.
 -   **Keyboard Centric**: Control everything with hotkeys. No mouse required.
 -   **Settings UI**: Easily view and configure hotkeys through a user-friendly interface.
 -   **URL Import**: Share and import hotkey configurations via URLs (e.g., Gist).
@@ -37,10 +38,20 @@ RectangleWin Plus comes with a set of intuitive default hotkeys. You can customi
 | **Top-Right** | `Win` + `Ctrl` + `I` | Snap to top-right corner. |
 | **Bottom-Left** | `Win` + `Ctrl` + `J` | Snap to bottom-left corner. |
 | **Bottom-Right** | `Win` + `Ctrl` + `K` | Snap to bottom-right corner. |
+| **Left Third** | `Ctrl` + `Alt` + `D` | Direct left third (`moveToLeftThird`). |
+| **Center Third** | `Ctrl` + `Alt` + `F` | Direct center third (`moveToCenterThird`). |
+| **Right Third** | `Ctrl` + `Alt` + `G` | Direct right third (`moveToRightThird`). |
+| **Left Two-Thirds** | `Ctrl` + `Alt` + `E` | Direct left two-thirds (`moveToLeftTwoThirds`). |
+| **Center Two-Thirds** | `Ctrl` + `Alt` + `R` | Direct center two-thirds (`moveToCenterTwoThirds`). |
+| **Right Two-Thirds** | `Ctrl` + `Alt` + `T` | Direct right two-thirds (`moveToRightTwoThirds`). |
 | **Maximize** | `Ctrl` + `Alt` + `Enter` | Maximize the window. |
 | **Center** | `Win` + `Alt` + `C` | Center the window on screen. |
 | **Next Display** | `Ctrl` + `Win` + `Alt` + `→` | Move window to next display. |
 | **Prev Display** | `Ctrl` + `Win` + `Alt` + `←` | Move window to previous display. |
+
+The direct third layouts use the current monitor's work area (excluding the taskbar) at full height. Repeating a direct shortcut keeps the same layout regardless of the window's previous size or position. Widths round down to whole pixels, matching the existing left/right layouts; centered layouts can have margins differing by one pixel. Arrow-key and corner size cycling is unchanged.
+
+These six shortcuts match Rectangle for Mac's Control-Option preset, using `Ctrl` + `Alt` on Windows. They are included in newly created default configurations. Existing configurations are not overwritten or automatically extended: assign them in the Settings UI or add the corresponding bindings from `config.example.yaml`.
 
 ### Settings UI
 
@@ -61,7 +72,7 @@ You can import configurations from a URL (e.g., a raw GitHub Gist).
 
 ## Advanced Configuration
 
-Power users can manually edit the configuration file located at `%HOME%/.config/RectangleWin/config.yaml`.
+Power users can manually edit the configuration file located at `%HOME%/.config/RectangleWinPlus/config.yaml` (using `%USERPROFILE%` when `%HOME%` is unset).
 
 The file uses a simple YAML structure:
 

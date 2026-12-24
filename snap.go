@@ -70,6 +70,14 @@ func toRight(d w32.RECT, mul, div int32) w32.RECT {
 		Bottom: d.Top + d.Height()}
 }
 
+func toCenter(d w32.RECT, mul, div int32) w32.RECT {
+	r := toLeft(d, mul, div)
+	offset := (d.Width() - r.Width()) / 2
+	r.Left += offset
+	r.Right += offset
+	return r
+}
+
 func toTop(d w32.RECT, mul, div int32) w32.RECT {
 	return w32.RECT{
 		Left:   d.Left,
@@ -89,6 +97,9 @@ func toBottom(d w32.RECT, mul, div int32) w32.RECT {
 func leftHalf(disp, _ w32.RECT) w32.RECT      { return toLeft(disp, 1, 2) }
 func leftOneThirds(disp, _ w32.RECT) w32.RECT { return toLeft(disp, 1, 3) }
 func leftTwoThirds(disp, _ w32.RECT) w32.RECT { return toLeft(disp, 2, 3) }
+
+func centerOneThirds(disp, _ w32.RECT) w32.RECT { return toCenter(disp, 1, 3) }
+func centerTwoThirds(disp, _ w32.RECT) w32.RECT { return toCenter(disp, 2, 3) }
 
 func topHalf(disp, _ w32.RECT) w32.RECT      { return toTop(disp, 1, 2) }
 func topOneThirds(disp, _ w32.RECT) w32.RECT { return toTop(disp, 1, 3) }
