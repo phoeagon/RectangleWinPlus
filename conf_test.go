@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"gopkg.in/yaml.v3"
 )
 
 func TestConvertModifier(t *testing.T) {
@@ -214,5 +216,52 @@ keybindings:
 	}
 	if config.Keybindings[0].KeyCode != int32('Z') {
 		t.Errorf("expected KeyCode %d, got %d", int32('Z'), config.Keybindings[0].KeyCode)
+	}
+}
+
+func TestThirdLayoutDefaultBindings(t *testing.T) {
+	var config Configuration
+	if err := yaml.Unmarshal(configExampleYaml, &config); err != nil {
+		t.Fatalf("invalid default config: %v", err)
+	}
+	config = parseConfiguration(config)
+	bindings := make(map[string]KeyBinding)
+	hotkeys := make(map[[2]int32]string)
+	for _, kb := range config.Keybindings {
+		bindings[kb.BindFeature] = kb
+		hotkey := [2]int32{kb.CombinedMod, kb.KeyCode}
+		if previous, exists := hotkeys[hotkey]; exists {
+			t.Errorf("default hotkey for %s conflicts with %s", kb.BindFeature, previous)
+		}
+		hotkeys[hotkey] = kb.BindFeature
+	}
+	tests := []struct {
+		action string
+		key    string
+	}{
+		{"moveToLeftThird", "D"},
+		{"moveToCenterThird", "F"},
+		{"moveToRightThird", "G"},
+		{"moveToLeftTwoThirds", "E"},
+		{"moveToCenterTwoThirds", "R"},
+		{"moveToRightTwoThirds", "T"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.action, func(t *testing.T) {
+			kb, ok := bindings[tt.action]
+			if !ok {
+				t.Fatalf("missing default binding for %s", tt.action)
+			}
+			if kb.Key != tt.key || kb.KeyCode != int32(tt.key[0]) ||
+				kb.CombinedMod != MOD_CONTROL|MOD_ALT {
+				t.Errorf("default binding = %+v, want Ctrl+Alt+%s", kb, tt.key)
+			}
+			if _, ok := thirdLayoutFuncs[kb.BindFeature]; !ok {
+				t.Errorf("default binding does not resolve to a direct layout")
+			}
+			if featureDisplayNames[kb.BindFeature] == "" {
+				t.Errorf("default binding has no settings display name")
+			}
+		})
 	}
 }

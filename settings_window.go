@@ -72,6 +72,8 @@ func runSettingsWindow() {
 	orderedKeys := []string{
 		"moveToLeft", "moveToRight", "moveToTop", "moveToBottom",
 		"moveToTopLeft", "moveToTopRight", "moveToBottomLeft", "moveToBottomRight",
+		"moveToLeftThird", "moveToCenterThird", "moveToRightThird",
+		"moveToLeftTwoThirds", "moveToCenterTwoThirds", "moveToRightTwoThirds",
 		"moveToCenter", "maximize", "almostMaximize", "makeLarger", "makeSmaller", "makeFullHeight",
 		"nextDisplay", "prevDisplay", "toggleAlwaysOnTop",
 		"pushToLeft", "pushToRight", "pushToTop", "pushToBottom",
